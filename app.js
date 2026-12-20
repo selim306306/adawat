@@ -999,21 +999,33 @@ $('#p-tx-go').addEventListener('click', async () => {
     }
     const chars = text.replace(/\s/g, '').length;
     out.appendChild(note('ok', pages.length + ' صفحة · ' + chars + ' حرف'));
+    const looksMirrored = (function () {
+      let mirrored = 0, total = 0;
+      pages.forEach(pg => pg.split('\n').forEach(l => {
+        const words = l.split(/\s+/).filter(w => /[\u0600-\u06FF]/.test(w));
+        if (words.length < 2) return;
+        total++;
+        let st = 0, en = 0;
+        words.forEach(w => { if (w.startsWith('ال')) st++; if (w.endsWith('لا')) en++; });
+        if (en > st) mirrored++;
+      }));
+      return total > 0 && mirrored / total >= 0.6;
+    })();
+    const flipAll = t => t.split('\n').map(l => /[\u0600-\u06FF]/.test(l) ? reverseLine(l) : l).join('\n');
     const ta = document.createElement('textarea');
-    ta.className = 'txt-out'; ta.value = text; ta.dir = 'auto';
+    ta.className = 'txt-out'; ta.dir = 'auto';
+    let flipped = looksMirrored;
+    ta.value = looksMirrored ? flipAll(text) : text;
     out.appendChild(ta);
     const row = document.createElement('div');
     row.className = 'row';
     const flip = document.createElement('button');
     flip.className = 'btn';
-    flip.textContent = 'النص مقلوب؟ اقلبه';
-    let flipped = false;
+    flip.textContent = flipped ? 'رجّع النص زي ما كان' : 'النص مقلوب؟ اقلبه';
     flip.onclick = () => {
       flipped = !flipped;
-      ta.value = flipped
-        ? ta.value.split('\n').map(l => /[\u0600-\u06FF]/.test(l) ? reverseLine(l) : l).join('\n')
-        : text;
-      flip.textContent = flipped ? 'رجّعه زي ما كان' : 'النص مقلوب؟ اقلبه';
+      ta.value = flipped ? flipAll(text) : text;
+      flip.textContent = flipped ? 'رجّع النص زي ما كان' : 'النص مقلوب؟ اقلبه';
     };
     const cp = document.createElement('button');
     cp.className = 'btn'; cp.textContent = 'انسخ النص';
