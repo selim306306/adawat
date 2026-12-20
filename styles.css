@@ -313,3 +313,6 @@ input[type=color]{width:50px;height:36px;padding:2px;background:#fff;border:1px 
 .toast.show{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.file-line span.sz,.res-item .ri-meta,.pitem .nm{unicode-bidi:plaintext}
+.file-line span.sz{direction:ltr;text-align:left}
