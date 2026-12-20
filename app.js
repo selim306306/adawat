@@ -1011,7 +1011,7 @@ $('#p-tx-go').addEventListener('click', async () => {
       }));
       return total > 0 && mirrored / total >= 0.6;
     })();
-    const flipAll = t => t.split('\n').map(l => /[\u0600-\u06FF]/.test(l) ? reverseLine(l) : l).join('\n');
+    const flipAll = t => t.split('\n').map(l => (!l.startsWith('---') && /[\u0600-\u06FF]/.test(l)) ? reverseLine(l) : l).join('\n');
     const ta = document.createElement('textarea');
     ta.className = 'txt-out'; ta.dir = 'auto';
     let flipped = looksMirrored;
