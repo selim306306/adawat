@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات</title>
+<meta name="description" content="صفحة أدوات واحدة: تحويل فيديو وصوت وصور، ضغط و ZIP، QR، إزالة خلفية، ومركز PDF — كله جوه المتصفح من غير رفع.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="6.5" y="6.5" width="8" height="8" rx="2.2" fill="#c9a227"/>
+        <rect x="17.5" y="6.5" width="8" height="8" rx="2.2" fill="#ffffff" opacity=".92"/>
+        <rect x="6.5" y="17.5" width="8" height="8" rx="2.2" fill="#ffffff" opacity=".92"/>
+        <rect x="17.5" y="17.5" width="8" height="8" rx="2.2" fill="#c9a227"/>
+      </svg>
+    </div>
+    <div>
+      <h1>أدوات</h1>
+      <p>كل الأدوات في صفحة واحدة</p>
+    </div>
+  </div>
+  <button class="iconbtn" id="btnAbout" type="button">عن الصفحة</button>
+</header>
+
+<div class="status">
+  <span class="dot" aria-hidden="true"></span>
+  <div class="txt">
+    <div>كل أداة بتشتغل <b>جوه المتصفح</b> على جهازك</div>
+    <small>مفيش رفع لأي سيرفر — الملفات بتفضل عندك من الأول للآخر</small>
+    <div class="tags">
+      <span class="tag">٦ أدوات</span>
+      <span class="tag">بدون تسجيل</span>
+      <span class="tag">عربي RTL</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <h2 class="sect">اختار أداة</h2>
+  <nav class="grid" id="toolsGrid" aria-label="الأدوات">
+    <button class="card" data-tool="download" style="--c1:#1f3a5f;--c2:#3d6b9e">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+      </span>
+      <span class="t">تحميل فيديو</span>
+      <span class="d">من المواقع بالجودة اللي تختارها</span>
+    </button>
+
+    <button class="card" data-tool="convert" style="--c1:#6d28d9;--c2:#a78bfa">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/>
+        </svg>
+      </span>
+      <span class="t">تحويل</span>
+      <span class="d">فيديو → MP3، صوت، صور</span>
+    </button>
+
+    <button class="card" data-tool="zip" style="--c1:#047857;--c2:#34d399">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M12 3v3"/><path d="M12 8.5v2"/><path d="M12 13v2"/><rect x="10.4" y="16" width="3.2" height="3" rx=".8"/>
+        </svg>
+      </span>
+      <span class="t">ضغط و ZIP</span>
+      <span class="d">تصغير الصور وفك وضغط الملفات</span>
+    </button>
+
+    <button class="card" data-tool="qr" style="--c1:#b45309;--c2:#f59e0b">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/>
+          <path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h3"/><path d="M20 20h1"/>
+        </svg>
+      </span>
+      <span class="t">QR</span>
+      <span class="d">إنشاء وقراءة باركود</span>
+    </button>
+
+    <button class="card" data-tool="bg" style="--c1:#be123c;--c2:#fb7185">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20 20 4"/><path d="M9 4H6a2 2 0 0 0-2 2v3"/><path d="M15 20h3a2 2 0 0 0 2-2v-3"/><circle cx="15" cy="9" r="3.2"/>
+        </svg>
+      </span>
+      <span class="t">إزالة خلفية</span>
+      <span class="d">تشيل الخلفية وتسيب العنصر</span>
+    </button>
+
+    <button class="card" data-tool="pdf" style="--c1:#0e7490;--c2:#22d3ee">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h4"/>
+        </svg>
+      </span>
+      <span class="t">مركز PDF</span>
+      <span class="d">دمج، تقسيم، استخراج نص</span>
+    </button>
+  </nav>
+
+  <section class="panel" id="panel-download" hidden aria-labelledby="h-download">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#1f3a5f;--c2:#3d6b9e">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </span>
+      <h3 id="h-download">تحميل فيديو</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <p class="note warn">
+        <strong>ده الجزء الوحيد اللي محتاج سيرفر.</strong>
+        تحميل الفيديو من يوتيوب أو فيسبوك أو تيك توك محتاج سيرفر شغال ٢٤ ساعة، والصفحة دي ثابتة على جيت هاب مفيش فيها سيرفر.
+        عشان كده الزر تحت بيفتح خدمة مجانية بتعمل نفس الشغل من المتصفح.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="https://cobalt.tools/" target="_blank" rel="noopener">افتح موقع التحميل ↗</a>
+      </div>
+      <ol class="steps">
+        <li>انسخ رابط الفيديو.</li>
+        <li>افتح الموقع، الصق الرابط، واختار الجودة.</li>
+        <li>نزّل الملف، وارجع هنا لو عايز تحوّله MP3 أو تصغّره.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-convert" hidden aria-labelledby="h-convert">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#6d28d9;--c2:#a78bfa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/></svg>
+      </span>
+      <h3 id="h-convert">تحويل</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" data-ctab="v2a" role="tab">فيديو → MP3</button>
+        <button class="tab" data-ctab="a2a" role="tab">صوت → صوت</button>
+        <button class="tab" data-ctab="i2i" role="tab">صورة → صورة</button>
+      </div>
+
+      <div class="cpane" id="cp-v2a" data-cpane>
+        <label class="drop" for="v2a-in">
+          <span class="drop-ic">🎬</span>
+          <span class="drop-t">اختار فيديو</span>
+          <span class="drop-d">mp4 / mov / webm / m4v</span>
+          <input id="v2a-in" type="file" accept="video/*" hidden>
+        </label>
+        <div class="file-line" id="v2a-file" hidden></div>
+        <div class="row">
+          <label class="field">الجودة
+            <select id="v2a-br">
+              <option value="128">128 kbps</option>
+              <option value="192" selected>192 kbps</option>
+              <option value="320">320 kbps</option>
+            </select>
+          </label>
+          <button class="btn primary" id="v2a-go" disabled>حوّل لـ MP3</button>
+        </div>
+        <div class="prog" id="v2a-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="v2a-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="cp-a2a" data-cpane hidden>
+        <label class="drop" for="a2a-in">
+          <span class="drop-ic">🎵</span>
+          <span class="drop-t">اختار ملف صوت</span>
+          <span class="drop-d">mp3 / wav / ogg / m4a / aac</span>
+          <input id="a2a-in" type="file" accept="audio/*" hidden>
+        </label>
+        <div class="file-line" id="a2a-file" hidden></div>
+        <div class="row">
+          <label class="field">الناتج
+            <select id="a2a-fmt">
+              <option value="mp3">MP3</option>
+              <option value="wav">WAV</option>
+            </select>
+          </label>
+          <label class="field" id="a2a-br-wrap">الجودة
+            <select id="a2a-br">
+              <option value="128">128 kbps</option>
+              <option value="192" selected>192 kbps</option>
+              <option value="320">320 kbps</option>
+            </select>
+          </label>
+          <button class="btn primary" id="a2a-go" disabled>حوّل</button>
+        </div>
+        <div class="prog" id="a2a-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="a2a-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="cp-i2i" data-cpane hidden>
+        <label class="drop" for="i2i-in">
+          <span class="drop-ic">🖼️</span>
+          <span class="drop-t">اختار صور</span>
+          <span class="drop-d">jpg / png / webp — أكتر من صورة عادي</span>
+          <input id="i2i-in" type="file" accept="image/*" multiple hidden>
+        </label>
+        <div class="file-line" id="i2i-file" hidden></div>
+        <div class="row">
+          <label class="field">الناتج
+            <select id="i2i-fmt">
+              <option value="image/jpeg">JPG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp" selected>WEBP</option>
+            </select>
+          </label>
+          <label class="field" id="i2i-q-wrap">الجودة <span class="val" id="i2i-q-val">0.9</span>
+            <input id="i2i-q" type="range" min="0.3" max="1" step="0.05" value="0.9">
+          </label>
+          <button class="btn primary" id="i2i-go" disabled>حوّل</button>
+        </div>
+        <div class="prog" id="i2i-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="i2i-out" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-zip" hidden aria-labelledby="h-zip">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#047857;--c2:#34d399">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M12 3v3"/><path d="M12 8.5v2"/><path d="M12 13v2"/><rect x="10.4" y="16" width="3.2" height="3" rx=".8"/></svg>
+      </span>
+      <h3 id="h-zip">ضغط و ZIP</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" data-ztab="img" role="tab">ضغط صور</button>
+        <button class="tab" data-ztab="make" role="tab">اعمل ZIP</button>
+        <button class="tab" data-ztab="open" role="tab">افتح ZIP</button>
+      </div>
+
+      <div class="cpane" id="zp-img" data-zpane>
+        <label class="drop" for="z-img-in">
+          <span class="drop-ic">🗜️</span>
+          <span class="drop-t">اختار صور تصغّرها</span>
+          <span class="drop-d">jpg / png / webp</span>
+          <input id="z-img-in" type="file" accept="image/*" multiple hidden>
+        </label>
+        <div class="file-line" id="z-img-file" hidden></div>
+        <div class="row">
+          <label class="field">الجودة <span class="val" id="z-q-val">0.7</span>
+            <input id="z-q" type="range" min="0.3" max="0.95" step="0.05" value="0.7">
+          </label>
+          <label class="field">أقصى عرض
+            <select id="z-w">
+              <option value="0">زي ما هي</option>
+              <option value="1600">1600 px</option>
+              <option value="1200" selected>1200 px</option>
+              <option value="800">800 px</option>
+            </select>
+          </label>
+          <button class="btn primary" id="z-go" disabled>اضغط</button>
+        </div>
+        <div class="prog" id="z-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="z-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="zp-make" data-zpane hidden>
+        <label class="drop" for="z-mk-in">
+          <span class="drop-ic">📦</span>
+          <span class="drop-t">اختار ملفات تعملها ZIP</span>
+          <span class="drop-d">أي نوع — صور، PDF، مستندات</span>
+          <input id="z-mk-in" type="file" multiple hidden>
+        </label>
+        <div class="file-line" id="z-mk-file" hidden></div>
+        <div class="row">
+          <label class="field">اسم الملف
+            <input id="z-mk-name" type="text" value="ملفات">
+          </label>
+          <button class="btn primary" id="z-mk-go" disabled>اعمل ZIP</button>
+        </div>
+        <div class="prog" id="z-mk-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="z-mk-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="zp-open" data-zpane hidden>
+        <label class="drop" for="z-op-in">
+          <span class="drop-ic">🗂️</span>
+          <span class="drop-t">اختار ملف ZIP</span>
+          <span class="drop-d">zip</span>
+          <input id="z-op-in" type="file" accept=".zip,application/zip" hidden>
+        </label>
+        <div class="file-line" id="z-op-file" hidden></div>
+        <div class="prog" id="z-op-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="z-op-out" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-qr" hidden aria-labelledby="h-qr">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#b45309;--c2:#f59e0b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg>
+      </span>
+      <h3 id="h-qr">QR</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" data-qtab="make" role="tab">إنشاء</button>
+        <button class="tab" data-qtab="read" role="tab">قراءة</button>
+      </div>
+
+      <div class="cpane" id="qp-make" data-qpane>
+        <label class="field wide">النص أو الرابط
+          <textarea id="q-text" rows="3" placeholder="https://example.com" dir="auto"></textarea>
+        </label>
+        <div class="row">
+          <label class="field">المقاس
+            <select id="q-size">
+              <option value="512" selected>512 px</option>
+              <option value="256">256 px</option>
+              <option value="1024">1024 px</option>
+            </select>
+          </label>
+          <label class="field">اللون
+            <input id="q-color" type="color" value="#14283f">
+          </label>
+          <button class="btn primary" id="q-go">اعمل QR</button>
+        </div>
+        <div class="result" id="q-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="qp-read" data-qpane hidden>
+        <label class="drop" for="q-in">
+          <span class="drop-ic">📷</span>
+          <span class="drop-t">اختار صورة فيها QR</span>
+          <span class="drop-d">png / jpg / webp</span>
+          <input id="q-in" type="file" accept="image/*" hidden>
+        </label>
+        <div class="row">
+          <button class="btn" id="q-cam">افتح الكاميرا</button>
+        </div>
+        <div class="cam-wrap" id="q-cam-wrap" hidden>
+          <video id="q-video" playsinline muted></video>
+          <button class="btn" id="q-cam-stop">قفل الكاميرا</button>
+        </div>
+        <div class="result" id="q-read-out" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-bg" hidden aria-labelledby="h-bg">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#be123c;--c2:#fb7185">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M9 4H6a2 2 0 0 0-2 2v3"/><path d="M15 20h3a2 2 0 0 0 2-2v-3"/><circle cx="15" cy="9" r="3.2"/></svg>
+      </span>
+      <h3 id="h-bg">إزالة خلفية</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <label class="drop" for="bg-in">
+        <span class="drop-ic">✂️</span>
+        <span class="drop-t">اختار صورة</span>
+        <span class="drop-d">أشخاص، منتجات، حيوانات</span>
+        <input id="bg-in" type="file" accept="image/*" hidden>
+      </label>
+      <div class="file-line" id="bg-file" hidden></div>
+      <div class="row">
+        <button class="btn primary" id="bg-go" disabled>شيل الخلفية</button>
+      </div>
+      <div class="prog" id="bg-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+      <div class="result" id="bg-out" hidden></div>
+      <p class="hint">أول استخدام بس بينزّل محرك الشغل (حوالي ٤٠ ميجا) وبيتخزن عندك — بعدها بيشتغل على طول.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-pdf" hidden aria-labelledby="h-pdf">
+    <div class="panel-head">
+      <span class="ic ic-sm" style="--c1:#0e7490;--c2:#22d3ee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h4"/></svg>
+      </span>
+      <h3 id="h-pdf">مركز PDF</h3>
+      <button class="close" data-close aria-label="رجوع">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" data-ptab="merge" role="tab">دمج</button>
+        <button class="tab" data-ptab="split" role="tab">تقسيم</button>
+        <button class="tab" data-ptab="text" role="tab">استخراج نص</button>
+      </div>
+
+      <div class="cpane" id="pp-merge" data-ppane>
+        <label class="drop" for="p-mg-in">
+          <span class="drop-ic">🧩</span>
+          <span class="drop-t">اختار ملفات PDF</span>
+          <span class="drop-d">هتتدمج بالترتيب اللي تحت</span>
+          <input id="p-mg-in" type="file" accept="application/pdf,.pdf" multiple hidden>
+        </label>
+        <div class="result" id="p-mg-list" hidden></div>
+        <div class="row">
+          <button class="btn primary" id="p-mg-go" disabled>ادمج</button>
+        </div>
+        <div class="prog" id="p-mg-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="p-mg-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="pp-split" data-ppane hidden>
+        <label class="drop" for="p-sp-in">
+          <span class="drop-ic">✂️</span>
+          <span class="drop-t">اختار ملف PDF</span>
+          <span class="drop-d">وتقوللي الصفحات اللي عايزها</span>
+          <input id="p-sp-in" type="file" accept="application/pdf,.pdf" hidden>
+        </label>
+        <div class="file-line" id="p-sp-file" hidden></div>
+        <div class="row">
+          <label class="field wide">الصفحات
+            <input id="p-sp-range" type="text" placeholder="مثال: 1-3, 5, 8-10" dir="ltr">
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">الشكل
+            <select id="p-sp-mode">
+              <option value="ranges">ملف لكل نطاق</option>
+              <option value="pages">ملف لكل صفحة</option>
+              <option value="one">ملف واحد بالنطاق</option>
+            </select>
+          </label>
+          <button class="btn primary" id="p-sp-go" disabled>قسّم</button>
+        </div>
+        <div class="prog" id="p-sp-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="p-sp-out" hidden></div>
+      </div>
+
+      <div class="cpane" id="pp-text" data-ppane hidden>
+        <label class="drop" for="p-tx-in">
+          <span class="drop-ic">📄</span>
+          <span class="drop-t">اختار ملف PDF</span>
+          <span class="drop-d">عربي أو إنجليزي</span>
+          <input id="p-tx-in" type="file" accept="application/pdf,.pdf" hidden>
+        </label>
+        <div class="file-line" id="p-tx-file" hidden></div>
+        <div class="row">
+          <button class="btn primary" id="p-tx-go" disabled>استخرج النص</button>
+        </div>
+        <div class="prog" id="p-tx-prog" hidden><div class="bar"><i></i></div><span class="ptxt"></span></div>
+        <div class="result" id="p-tx-out" hidden></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="foot">الصفحة ثابتة على جيت هاب، والشغل كله جوه المتصفح — مفيش سيرفر في النص ولا ملفات بتترفع.</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="عن الصفحة" hidden>
+  <div class="sheet-panel">
+    <h2>عن الصفحة</h2>
+    <p class="lead">دي صفحة أدوات ثابتة: بتفتحها من الموبايل وتشتغل على طول. كل أداة بتشتغل جوه المتصفح نفسه، والملفات مش بتترفع لأي سيرفر — بتفضل على جهازك.</p>
+
+    <h3>الأدوات</h3>
+    <div class="about-list">
+      <div class="about-item"><b>تحميل فيديو</b><span>محتاج سيرفر، فالزر بيفتح خدمة مجانية بتعمل الشغل من المتصفح.</span></div>
+      <div class="about-item"><b>تحويل</b><span>فيديو لـ MP3، صوت لصوت (MP3/WAV)، وصور لصور (JPG/PNG/WEBP).</span></div>
+      <div class="about-item"><b>ضغط و ZIP</b><span>تصغير الصور، عمل ZIP، وفك أي ZIP.</span></div>
+      <div class="about-item"><b>QR</b><span>إنشاء باركود من نص أو رابط، وقراءة باركود من صورة أو من الكاميرا.</span></div>
+      <div class="about-item"><b>إزالة خلفية</b><span>بتشيل خلفية الصورة وتسيب العنصر بخلفية شفافة PNG.</span></div>
+      <div class="about-item"><b>مركز PDF</b><span>دمج ملفات، تقسيم بالصفحات، واستخراج النص العربي.</span></div>
+    </div>
+
+    <h3>الإعدادات</h3>
+    <p class="hint">اختياراتك (الجودة، الصيغة، المقاس) بتتحفظ على جهازك بس، والصفحة بتفتح على آخر إعدادات استخدمتها. مفيش أي حاجة بتتبعت لنا.</p>
+    <div class="row">
+      <button class="danger" id="btnReset" type="button">امسح الإعدادات المحفوظة</button>
+      <button class="primary" id="btnClose" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
