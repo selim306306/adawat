@@ -135,14 +135,14 @@ function bumpUsage() {
 /* ---------- سجل الأدوات ---------- */
 const TOOLS = new Map();
 const SECTIONS = [
-  { id: 'ai', title: 'أدوات الذكاء الاصطناعي', sub: 'بمفتاح Gemini المجاني — محرك واحد، خمس أدوات' },
-  { id: 'files', title: 'ملفات و PDF', sub: 'ضغط ودمج وتدوير وقفل وأرقام صفحات، صور و ZIP — كله على جهازك' },
-  { id: 'convert', title: 'تحويل', sub: 'صوت وفيديو وبيانات — من صيغة لصيغة' },
-  { id: 'text', title: 'نصوص', sub: 'عدّ وتنظيف وترتيب وبحث واستبدال — الصق النص وخلاص' },
-  { id: 'calc', title: 'حسابات', sub: 'آلة حاسبة، وحدات، تواريخ، BMI، زكاة، نسبة' },
-  { id: 'lib', title: 'مكتبة', sub: 'ديوي وبطاقة كتاب وملصق كعب — شغل أخصائي المكتبات' },
-  { id: 'security', title: 'أمان', sub: 'كلمات سر وتشفير و Hash — كله على جهازك' },
-  { id: 'qr', title: 'باركود QR', sub: 'توليد وقراءة — نص، واي فاي، جهة اتصال' }
+  { id: 'ai', short: 'الذكاء', title: 'أدوات الذكاء الاصطناعي', sub: 'بمفتاح Gemini المجاني — محرك واحد، خمس أدوات' },
+  { id: 'files', short: 'ملفات و PDF', title: 'ملفات و PDF', sub: 'ضغط ودمج وتدوير وقفل وأرقام صفحات، صور و ZIP — كله على جهازك' },
+  { id: 'convert', short: 'تحويل', title: 'تحويل', sub: 'صوت وفيديو وبيانات — من صيغة لصيغة' },
+  { id: 'text', short: 'نصوص', title: 'نصوص', sub: 'عدّ وتنظيف وترتيب وبحث واستبدال — الصق النص وخلاص' },
+  { id: 'calc', short: 'حسابات', title: 'حسابات', sub: 'آلة حاسبة، وحدات، تواريخ، BMI، زكاة، نسبة' },
+  { id: 'lib', short: 'مكتبة', title: 'مكتبة', sub: 'ديوي وبطاقة كتاب وملصق كعب — شغل أخصائي المكتبات' },
+  { id: 'security', short: 'أمان', title: 'أمان', sub: 'كلمات سر وتشفير و Hash — كله على جهازك' },
+  { id: 'qr', short: 'QR', title: 'باركود QR', sub: 'توليد وقراءة — نص، واي فاي، جهة اتصال' }
 ];
 function tool(def) {
   const sec = SECTIONS.find(s => s.id === def.section);
@@ -555,7 +555,7 @@ function renderChips() {
   c.innerHTML = '';
   SECTIONS.forEach(sec => {
     if (!sec.tools || !sec.tools.length) return;
-    const b = el('<button type="button" class="chip">' + esc(sec.title) + '<i>' + ar(sec.tools.length) + '</i></button>');
+    const b = el('<button type="button" class="chip">' + esc(sec.short || sec.title) + '<i>' + ar(sec.tools.length) + '</i></button>');
     b.onclick = () => {
       const head = $('#sec-' + sec.id);
       if (head) {
