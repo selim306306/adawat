@@ -465,10 +465,11 @@ body.locked{overflow:hidden}
 }
 .chip.is-on{background:linear-gradient(160deg,var(--gold-l),#f7ecc4);border-color:var(--gold)}
 .grp{
-  grid-column:1/-1;margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--muted);
+  margin:16px 2px 8px;font-size:12.5px;font-weight:700;color:var(--navy-l);
   display:flex;align-items:center;gap:8px;letter-spacing:.2px;
 }
-.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grp::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--gold);flex:0 0 6px}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--line),transparent)}
 
 /* آلة حاسبة */
 .calc-screen{

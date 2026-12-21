@@ -136,13 +136,13 @@ function bumpUsage() {
 const TOOLS = new Map();
 const SECTIONS = [
   { id: 'ai', short: 'الذكاء', title: 'أدوات الذكاء الاصطناعي', sub: 'بمفتاح Gemini المجاني — محرك واحد، خمس أدوات' },
-  { id: 'files', short: 'ملفات و PDF', title: 'ملفات و PDF', sub: 'ضغط ودمج وتدوير وقفل وأرقام صفحات، صور و ZIP — كله على جهازك' },
-  { id: 'convert', short: 'تحويل', title: 'تحويل', sub: 'صوت وفيديو وبيانات — من صيغة لصيغة' },
+  { id: 'files', short: 'ملفات و PDF', title: 'ملفات و PDF', sub: 'ضغط ودمج وتدوير وقفل وأرقام صفحات، صور و ZIP — كله على جهازك', groups: ['PDF', 'صور', 'ملفات مضغوطة'] },
+  { id: 'convert', short: 'تحويل', title: 'تحويل', sub: 'صوت وفيديو وبيانات — من صيغة لصيغة', groups: ['صوت وفيديو', 'بيانات ونصوص'] },
   { id: 'text', short: 'نصوص', title: 'نصوص', sub: 'عدّ وتنظيف وترتيب وبحث واستبدال — الصق النص وخلاص' },
   { id: 'calc', short: 'حسابات', title: 'حسابات', sub: 'آلة حاسبة، وحدات، تواريخ، BMI، زكاة، نسبة' },
   { id: 'lib', short: 'مكتبة', title: 'مكتبة', sub: 'ديوي وبطاقة كتاب وملصق كعب — شغل أخصائي المكتبات' },
   { id: 'security', short: 'أمان', title: 'أمان', sub: 'كلمات سر وتشفير و Hash — كله على جهازك' },
-  { id: 'qr', short: 'QR', title: 'باركود QR', sub: 'توليد وقراءة — نص، واي فاي، جهة اتصال' }
+  { id: 'qr', short: 'QR', title: 'باركود QR', sub: 'توليد وقراءة — نص، واي فاي، جهة اتصال', groups: ['توليد', 'قراءة'] }
 ];
 function tool(def) {
   const sec = SECTIONS.find(s => s.id === def.section);
@@ -216,14 +216,19 @@ function renderGrid() {
     n += sec.tools.length;
     g.appendChild(el('<div class="sect-head" id="sec-' + sec.id + '"><h2>' + esc(sec.title) + '</h2><span class="sect-sub">' + esc(sec.sub) + '</span></div>'));
     if (sec.note) g.appendChild(el('<p class="sect-note">' + esc(sec.note) + '</p>'));
-    let grid = null, grp = null;
-    sec.tools.forEach(t => {
-      if (!grid || (t.group || '') !== grp) {
-        grp = t.group || '';
-        if (grp) g.appendChild(el('<h3 class="grp">' + esc(grp) + '</h3>'));
-        grid = el('<div class="grid"></div>');
-        g.appendChild(grid);
-      }
+    const order = (sec.groups || []).slice();
+    sec.tools.forEach(t => { if (t.group && !order.includes(t.group)) order.push(t.group); });
+    const blocks = [];
+    if (sec.tools.some(t => !t.group)) blocks.push({ name: '', tools: sec.tools.filter(t => !t.group) });
+    order.forEach(name => {
+      const list = sec.tools.filter(t => t.group === name);
+      if (list.length) blocks.push({ name, tools: list });
+    });
+    blocks.forEach(block => {
+      if (block.name) g.appendChild(el('<h3 class="grp">' + esc(block.name) + '</h3>'));
+      const grid = el('<div class="grid"></div>');
+      g.appendChild(grid);
+      block.tools.forEach(t => {
       const b = el('<button class="card" type="button"></button>');
       b.dataset.tool = t.id;
       b.style.setProperty('--c1', t.c1);
@@ -234,6 +239,7 @@ function renderGrid() {
         (t.badge ? '<span class="badge">' + esc(t.badge) + '</span>' : '');
       b.onclick = () => { location.hash = '#' + t.id; };
       grid.appendChild(b);
+      });
     });
   });
   document.title = 'أدوات — كل الأدوات اللي محتاجها، على جهازك';
