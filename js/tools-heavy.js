@@ -87,16 +87,18 @@ tool({
   desc: 'اجمع ملفات في ZIP، أو افتح ZIP ونزّل اللي جواه',
   render(body) {
     const wrap = el('<div class="stack"></div>');
-    const tabs = el('<div class="tabs"><button class="tab is-on" type="button" data-t="mk">اعمل ZIP</button><button class="tab" type="button" data-t="op">افتح ZIP</button></div>');
+    const tabs = el('<div class="tabs"><button class="tab is-on" type="button" data-t="mk">اعمل ZIP</button><button class="tab" type="button" data-t="op">افتح ZIP</button><button class="tab" type="button" data-t="ed">زوّد / امسح</button></div>');
     wrap.appendChild(tabs);
     const mk = el('<div class="stack"></div>');
     const op = el('<div class="stack" hidden></div>');
-    wrap.appendChild(mk); wrap.appendChild(op);
+    const ed = el('<div class="stack" hidden></div>');
+    wrap.appendChild(mk); wrap.appendChild(op); wrap.appendChild(ed);
     body.appendChild(wrap);
     $$('.tab', tabs).forEach(b => b.onclick = () => {
       $$('.tab', tabs).forEach(x => x.classList.toggle('is-on', x === b));
       mk.hidden = b.dataset.t !== 'mk';
       op.hidden = b.dataset.t !== 'op';
+      ed.hidden = b.dataset.t !== 'ed';
     });
 
     /* اعمل ZIP */
@@ -205,6 +207,84 @@ tool({
         hideProg(p2);
       }
     });
+
+    /* زوّد / امسح جوه ZIP موجود */
+    const drop3 = el('<label class="drop" for="ze-in"><span class="drop-ic">✏️</span><span class="drop-t">اختار ملف ZIP تعدّل عليه</span><span class="drop-d">هتقدر تشيل ملفات وتضيف غيرها وتنزّله من جديد</span><input id="ze-in" type="file" accept=".zip,application/zip" hidden></label>');
+    ed.appendChild(drop3);
+    const fl3 = el('<div class="file-line" hidden></div>');
+    ed.appendChild(fl3);
+    const listBox = el('<div class="rows"></div>');
+    ed.appendChild(listBox);
+    const addDrop = el('<label class="drop" for="ze-add"><span class="drop-ic">➕</span><span class="drop-t">ملفات تضيفها</span><span class="drop-d">اختياري — أي عدد</span><input id="ze-add" type="file" multiple hidden></label>');
+    ed.appendChild(addDrop);
+    const fl4 = el('<div class="file-line" hidden></div>');
+    ed.appendChild(fl4);
+    const go3 = el('<button class="go" type="button">اعمل ZIP الجديد</button>');
+    ed.appendChild(go3);
+    const p3 = progressBox();
+    ed.appendChild(p3);
+    const o3 = el('<div class="result"></div>');
+    ed.appendChild(o3);
+    let zsrc = null, zsrcName = 'ملف', zEntries = [], zAdd = [];
+    const inp3 = $('#ze-in', drop3);
+    inp3.addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      listBox.innerHTML = ''; o3.innerHTML = '';
+      if (!f) { fileLine(fl3, []); zsrc = null; go3.disabled = true; return; }
+      fileLine(fl3, [f]);
+      try {
+        await loadScript('jszip.min.js');
+        zsrc = await JSZip.loadAsync(f);
+        zsrcName = baseName(f.name);
+        zEntries = Object.values(zsrc.files).filter(x => !x.dir);
+        listBox.appendChild(note('ok', ar(zEntries.length) + ' ملف جوه الأرشيف — علّم على اللي عايز تشيله'));
+        zEntries.forEach(x => {
+          const r = el('<label class="rowitem" style="cursor:pointer"><input type="checkbox" style="width:18px;height:18px;accent-color:#b42318;margin-top:3px"><div class="tx"><b></b><small></small></div></label>');
+          $('b', r).textContent = x.name.split('/').pop();
+          $('small', r).textContent = x.name;
+          $('input', r).dataset.name = x.name;
+          listBox.appendChild(r);
+        });
+        go3.disabled = false;
+      } catch (err) {
+        listBox.appendChild(note('bad', 'الملف ده مش ZIP سليم.'));
+        zsrc = null; go3.disabled = true;
+      }
+    });
+    $('#ze-add', addDrop).addEventListener('change', e => {
+      zAdd = Array.from(e.target.files || []);
+      e.target.value = '';
+      fileLine(fl4, zAdd);
+    });
+    go3.disabled = true;
+    go3.onclick = async () => {
+      if (!zsrc) return;
+      go3.disabled = true; o3.innerHTML = '';
+      try {
+        const del = new Set($$('input[type=checkbox]', listBox).filter(c => c.checked).map(c => c.dataset.name));
+        const zip = new JSZip();
+        let kept = 0;
+        for (const x of zEntries) {
+          if (del.has(x.name)) continue;
+          zip.file(x.name, await x.async('blob'));
+          kept++;
+          if (kept % 20 === 0) setProg(p3, 40 * kept / zEntries.length, 'بنقل ' + ar(kept) + ' ملف…');
+        }
+        zAdd.forEach(f => zip.file(safeName(f.name), f));
+        const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } }, m => setProg(p3, 45 + m.percent * 0.5, 'بضغط… ' + ar(Math.round(m.percent)) + '%'));
+        const name = zsrcName + '-معدّل.zip';
+        o3.appendChild(note('ok', 'اتشال ' + ar(del.size) + ' · اتزاد ' + ar(zAdd.length) + ' · الباقي ' + ar(kept) + ' ملف — ' + fmtBytes(blob.size)));
+        const item = resItem(name, fmtBytes(blob.size));
+        addDl(item, blob, name, 'نزّل ZIP');
+        o3.appendChild(item);
+        setProg(p3, 100, 'خلص');
+        setTimeout(() => hideProg(p3), 1200);
+      } catch (err) {
+        o3.appendChild(note('bad', 'حصلت مشكلة: ' + err.message));
+        hideProg(p3);
+      } finally { go3.disabled = false; }
+    };
   }
 });
 
