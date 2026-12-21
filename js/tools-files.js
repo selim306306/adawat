@@ -829,6 +829,7 @@ tool({
     wrap.appendChild(drop);
     const fl = el('<div class="file-line" hidden></div>');
     wrap.appendChild(fl);
+    wrap.appendChild(note('warn', 'اتجربت على ديسكتوب لحد دلوقتي — لسه محتاجة تجربة بصورة آيفون حقيقية. لو حصلت مشكلة قولنا.'));
     const row = el('<div class="grid2"></div>');
     const q = selField('الجودة', [['0.92', 'عالية'], ['0.8', 'متوسطة'], ['0.65', 'صغيرة']], '0.92');
     row.appendChild(q.box);

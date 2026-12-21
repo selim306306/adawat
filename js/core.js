@@ -559,13 +559,14 @@ function renderChips() {
   const hdr = $('header.top');
   if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
   c.innerHTML = '';
+  requestAnimationFrame(() => document.documentElement.style.setProperty('--chh', c.offsetHeight + 'px'));
   SECTIONS.forEach(sec => {
     if (!sec.tools || !sec.tools.length) return;
     const b = el('<button type="button" class="chip">' + esc(sec.short || sec.title) + '<i>' + ar(sec.tools.length) + '</i></button>');
     b.onclick = () => {
       const head = $('#sec-' + sec.id);
       if (head) {
-        window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY - 104, behavior: 'smooth' });
+        head.scrollIntoView({ behavior: 'smooth', block: 'start' });
         $$('.chip', c).forEach(x => x.classList.toggle('is-on', x === b));
       }
     };

@@ -184,6 +184,7 @@ tool({
     });
 
     /* بالكاميرا */
+    pc.appendChild(note('warn', 'الكاميرا اتكتبت واتجربت على ديسكتوب بس — محتاجة تجربة على موبايل حقيقي. القراءة من صورة شغالة ومتجربة.'));
     const camBtn = el('<button class="go" type="button">افتح الكاميرا</button>');
     pc.appendChild(camBtn);
     const stopBtn = el('<button class="btn" type="button" style="margin-top:8px;width:100%" hidden>اقفل الكاميرا</button>');
