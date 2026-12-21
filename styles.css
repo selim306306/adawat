@@ -440,3 +440,90 @@ main{padding-bottom:96px}
 .kv span{color:var(--muted);font-weight:600}
 .preview-img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block}
 body.locked{overflow:hidden}
+
+/* ================= v3: أقسام جديدة ================= */
+.chips{
+  position:sticky;top:var(--hh,58px);z-index:19;
+  display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;
+  padding:8px 12px;margin:0;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:none;-ms-overflow-style:none;
+  scroll-snap-type:x proximity;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  color:var(--navy-d);background:#fff;border:1px solid var(--line-2);
+  border-radius:999px;padding:6px 11px;display:inline-flex;align-items:center;gap:5px;
+  scroll-snap-align:start;white-space:nowrap;
+}
+.chip i{
+  font-style:normal;font-size:10px;font-weight:700;color:var(--gold-t);
+  background:var(--gold-l);border-radius:999px;padding:0 5px;line-height:1.6;
+}
+.chip.is-on{background:linear-gradient(160deg,var(--gold-l),#f7ecc4);border-color:var(--gold)}
+.grp{
+  grid-column:1/-1;margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--muted);
+  display:flex;align-items:center;gap:8px;letter-spacing:.2px;
+}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* آلة حاسبة */
+.calc-screen{
+  border:1px solid var(--line-2);border-radius:14px;background:linear-gradient(170deg,#fff,#f7fafd);
+  padding:12px;text-align:left;direction:ltr;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+}
+.calc-screen .expr{font-size:13px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}
+.calc-screen .res{font-size:30px;font-weight:700;color:var(--navy-d);line-height:1.2;overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pad button{
+  font-family:inherit;font-size:19px;font-weight:700;color:var(--navy-d);cursor:pointer;
+  border:1px solid var(--line-2);background:#fff;border-radius:13px;padding:14px 0;
+  box-shadow:0 1px 0 rgba(20,40,63,.04);
+}
+.pad button:active{transform:scale(.97)}
+.pad button.op{color:#8a6a06;background:linear-gradient(160deg,#fffdf4,#fdf6e6);border-color:#f0dfa4}
+.pad button.eq{color:#fff;background:linear-gradient(160deg,var(--navy),var(--navy-d));border-color:var(--navy-d)}
+.pad button.fn{font-size:15px;color:var(--muted)}
+
+/* صفوف نتائج */
+.rows{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.rowitem{
+  display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);
+  border-radius:11px;background:#fff;
+}
+.rowitem .num{
+  font-family:inherit;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(150deg,var(--navy-l),var(--navy-d));
+  border-radius:8px;padding:2px 7px;direction:ltr;flex:0 0 auto;
+}
+.rowitem .tx{flex:1;min-width:0}
+.rowitem .tx b{display:block;font-size:13px;color:var(--navy-d)}
+.rowitem .tx small{font-size:11px;color:var(--muted);line-height:1.6;display:block}
+.rowitem .pick{
+  font-family:inherit;font-size:11px;font-weight:700;color:var(--navy-d);cursor:pointer;
+  border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 8px;flex:0 0 auto;
+}
+
+/* مقياس قوة */
+.meter{height:8px;border-radius:99px;background:var(--bg-3);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .2s,background .2s}
+
+/* معاينة البطاقة والملصق */
+.prev-wrap{overflow:auto;padding:6px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px}
+.prev-wrap canvas{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 auto}
+.print-area{display:none}
+@media print{
+  body{background:#fff}
+  body>*{display:none!important}
+  .print-area{display:block!important;position:static}
+  .print-area canvas{display:block;max-width:100%;margin:0 auto 6mm;page-break-after:always}
+}
+
+/* شارات وأزرار صغيرة */
+.chipbtn{
+  font-family:inherit;font-size:12px;font-weight:700;color:var(--navy-d);cursor:pointer;
+  border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 11px;
+}
+.chipbtn.is-on{background:linear-gradient(160deg,var(--gold-l),#f7ecc4);border-color:var(--gold)}

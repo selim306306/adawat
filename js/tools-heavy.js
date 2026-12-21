@@ -83,7 +83,7 @@ function audioResult(out, blob, name, meta) {
 
 /* ---------- ZIP ---------- */
 tool({
-  id: 'zip', section: 'heavy', name: 'ZIP', icon: 'zip', c1: '#047857', c2: '#34d399',
+  id: 'zip', section: 'files', group: 'ملفات مضغوطة', badge: 'تحميل أول مرة', name: 'ZIP', icon: 'zip', c1: '#047857', c2: '#34d399',
   desc: 'اجمع ملفات في ZIP، أو افتح ZIP ونزّل اللي جواه',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -210,7 +210,7 @@ tool({
 
 /* ---------- فيديو → MP3 ---------- */
 tool({
-  id: 'video2mp3', section: 'heavy', name: 'فيديو → MP3', icon: 'audio', c1: '#6d28d9', c2: '#a78bfa',
+  id: 'video2mp3', section: 'convert', group: 'صوت وفيديو', badge: 'تحميل أول مرة', name: 'فيديو → MP3', icon: 'audio', c1: '#6d28d9', c2: '#a78bfa',
   desc: 'اسحب الصوت من الفيديو كملف MP3 — بياخد وقت على الفيديوهات الطويلة',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -261,7 +261,7 @@ tool({
 
 /* ---------- صوت → MP3 / WAV ---------- */
 tool({
-  id: 'audio', section: 'heavy', name: 'تحويل صوت', icon: 'audio', c1: '#0e7490', c2: '#22d3ee',
+  id: 'audio', section: 'convert', group: 'صوت وفيديو', badge: 'تحميل أول مرة', name: 'تحويل صوت', icon: 'audio', c1: '#0e7490', c2: '#22d3ee',
   desc: 'صوت → MP3 أو WAV — بجودة تختارها',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -327,7 +327,7 @@ tool({
 
 /* ---------- فيديو → GIF ---------- */
 tool({
-  id: 'video2gif', section: 'heavy', name: 'فيديو → GIF', icon: 'gif', c1: '#b45309', c2: '#f59e0b',
+  id: 'video2gif', section: 'convert', group: 'صوت وفيديو', badge: 'تحميل أول مرة', name: 'فيديو → GIF', icon: 'gif', c1: '#b45309', c2: '#f59e0b',
   desc: 'مقطع قصير كـGIF — اختار البداية والمدة والمقاس',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -425,7 +425,7 @@ tool({
 let bgMod = null;
 const BG_CDN = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
 tool({
-  id: 'bg', section: 'heavy', name: 'إزالة خلفية', icon: 'scissors', c1: '#be123c', c2: '#fb7185',
+  id: 'bg', section: 'files', group: 'صور', badge: 'تحميل أول مرة', name: 'إزالة خلفية', icon: 'scissors', c1: '#be123c', c2: '#fb7185',
   desc: 'تشيل خلفية الصورة وتسيب العنصر — أول مرة بتنزّل محرك ~٤٠ ميجا',
   render(body) {
     const wrap = el('<div class="stack"></div>');

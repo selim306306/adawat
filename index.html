@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أدوات — ذكاء اصطناعي مجاني بمفتاحك</title>
-<meta name="description" content="أدوات: ذكاء اصطناعي مجاني بمفتاحك (ترجمة، تلخيص، صياغة، اقرأ الصورة، اسأل) وأدوات سريعة بلا تسجيل — كله جوه المتصفح على جهازك.">
+<title>أدوات — كل الأدوات اللي محتاجها، على جهازك</title>
+<meta name="description" content="أدوات: ملفات وPDF وصور وتحويل ونصوص وحسابات ومكتبة وأمان وQR — كلها بتشتغل جوه متصفحك على جهازك، بلا حساب وبلا رفع لأي سيرفر.">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -28,7 +28,7 @@
     </div>
     <div class="brand-txt">
       <h1>أدوات</h1>
-      <p>ذكاء اصطناعي مجاني بمفتاحك، وأدوات سريعة بلا تسجيل</p>
+      <p>أدوات مجانية بتشتغل جوه متصفحك — مفيش حساب ومفيش رفع</p>
     </div>
   </div>
   <button class="keychip" id="keyChip" type="button" aria-live="polite">
@@ -36,6 +36,8 @@
     <span class="klabel">المفتاح</span>
   </button>
 </header>
+
+<nav class="chips" id="chips" aria-label="الأقسام"></nav>
 
 <main>
   <div id="grid"></div>
@@ -66,9 +68,13 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.7 8l4.5 1.7-4.5 1.7L12 16l-1.7-4.6L5.8 9.7 10.3 8z"/><path d="M18.5 15.5 19.4 18l2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z"/></svg>
     <span>الذكاء</span>
   </button>
-  <button type="button" data-go="quick">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
-    <span>أدوات</span>
+  <button type="button" data-go="files">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5"/></svg>
+    <span>الملفات</span>
+  </button>
+  <button type="button" data-go="lib">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5"/><rect x="6" y="6" width="4" height="13" rx=".8"/><rect x="11" y="6" width="4" height="13" rx=".8"/><rect x="16" y="8" width="3.5" height="11" rx=".8"/></svg>
+    <span>المكتبة</span>
   </button>
   <button type="button" data-go="key">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.6"/><path d="M11.6 12H21"/><path d="M18 12v3"/><path d="M15 12v2.2"/></svg>
@@ -122,5 +128,12 @@
 <script src="js/tools-ai.js"></script>
 <script src="js/tools-quick.js"></script>
 <script src="js/tools-heavy.js"></script>
+<script src="js/tools-files.js"></script>
+<script src="js/tools-convert.js"></script>
+<script src="js/tools-text.js"></script>
+<script src="js/tools-calc.js"></script>
+<script src="js/tools-lib.js"></script>
+<script src="js/tools-security.js"></script>
+<script src="js/tools-qr.js"></script>
 </body>
 </html>

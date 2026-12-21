@@ -136,8 +136,13 @@ function bumpUsage() {
 const TOOLS = new Map();
 const SECTIONS = [
   { id: 'ai', title: 'أدوات الذكاء الاصطناعي', sub: 'بمفتاح Gemini المجاني — محرك واحد، خمس أدوات' },
-  { id: 'quick', title: 'أدوات سريعة', sub: 'شغالة على طول، بلا تسجيل ولا مفتاح' },
-  { id: 'heavy', title: 'أدوات ثقيلة', sub: 'بتنزّل محركها أول مرة، وبتاخد وقت — اختارها لما تحتاجها', note: 'الأدوات دي بتاخد وقت أطول وبتنزّل محرك شغل أول مرة بس. لو الموبايل ضعيف أو النت بطيء، سيبلها لوقت تاني.' }
+  { id: 'files', title: 'ملفات و PDF', sub: 'ضغط ودمج وتدوير وقفل وأرقام صفحات، صور و ZIP — كله على جهازك' },
+  { id: 'convert', title: 'تحويل', sub: 'صوت وفيديو وبيانات — من صيغة لصيغة' },
+  { id: 'text', title: 'نصوص', sub: 'عدّ وتنظيف وترتيب وبحث واستبدال — الصق النص وخلاص' },
+  { id: 'calc', title: 'حسابات', sub: 'آلة حاسبة، وحدات، تواريخ، BMI، زكاة، نسبة' },
+  { id: 'lib', title: 'مكتبة', sub: 'ديوي وبطاقة كتاب وملصق كعب — شغل أخصائي المكتبات' },
+  { id: 'security', title: 'أمان', sub: 'كلمات سر وتشفير و Hash — كله على جهازك' },
+  { id: 'qr', title: 'باركود QR', sub: 'توليد وقراءة — نص، واي فاي، جهة اتصال' }
 ];
 function tool(def) {
   const sec = SECTIONS.find(s => s.id === def.section);
@@ -166,7 +171,39 @@ const ICONS = {
   audio: '<path d="M9 18V6.5l10-2v11"/><circle cx="6.6" cy="18.2" r="2.6"/><circle cx="16.6" cy="15.6" r="2.6"/>',
   gif: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M10.4 10.2a2.2 2.2 0 1 0 0 3.6V12h-1.3"/><path d="M13 10.2v3.6"/><path d="M15.2 13.8v-3.6h2.2"/><path d="M15.2 12.2h1.7"/>',
   scissors: '<circle cx="6.5" cy="6.5" r="2.4"/><circle cx="6.5" cy="17.5" r="2.4"/><path d="M8.6 8.2 19 17"/><path d="M8.6 15.8 19 7"/>',
-  box: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8"/><path d="M8 13h5"/>'
+  box: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8"/><path d="M8 13h5"/>',
+  compress: '<path d="M9 4v5H4"/><path d="M15 20v-5h5"/><path d="M4 9l5-5"/><path d="M20 15l-5 5"/>',
+  pdfimg: '<path d="M13 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M13 3.5v5h5"/><rect x="7.5" y="12" width="8" height="6" rx="1.2"/><circle cx="9.6" cy="14" r=".8"/>',
+  rotate: '<path d="M4.5 9A8 8 0 0 1 20 12"/><path d="M4.5 4.5V9H9"/><rect x="8.5" y="13.5" width="7" height="6.5" rx="1.4"/>',
+  pagenum: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7"/><path d="M8.5 12h4"/><path d="M12 17.5h4.5"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2.5"/>',
+  unlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/><path d="M12 14.5v2.5"/>',
+  crop: '<path d="M6 3v13a2 2 0 0 0 2 2h13"/><path d="M3 6h13a2 2 0 0 1 2 2v13"/>',
+  watermark: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M7 16.5 17 8"/><path d="M7 12.5 17 4" opacity=".55"/>',
+  heic: '<path d="M12 3.5 8 8h2.5v4h3V8H16z"/><path d="M4 15.5h16"/><path d="M6.5 19.5h11"/>',
+  b64: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v7"/><path d="M12 8.5v7"/><path d="M15.5 8.5v7"/>',
+  csv: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M9 9.5v10"/><path d="M15 9.5v10"/>',
+  xls: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M9 4.5v15"/><path d="M15 4.5v15"/>',
+  counter: '<path d="M5 7h14"/><path d="M5 12h10"/><path d="M5 17h7"/><path d="M18 15.5v4"/><path d="M16 17.5h4"/>',
+  textcase: '<path d="M4 18 8 6l4 12"/><path d="M5.5 14.5h5"/><path d="M15 7.5h4.5"/><path d="M17.2 7.5v10"/>',
+  cleanup: '<path d="M6 6h12"/><path d="M6 11h8"/><path d="M6 16h5"/><path d="m15.5 15.5 4 4"/><path d="m19.5 15.5-4 4"/>',
+  lines: '<path d="M4 6h16"/><path d="M4 10h16"/><path d="M4 14h16"/><path d="M4 18h10"/>',
+  digits: '<path d="M5.5 5h4v14h-4z"/><path d="M14.5 5h4v14h-4z"/>',
+  find: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/><path d="M8 10.5h5"/>',
+  reverse: '<path d="M4 8h11"/><path d="M4 8l3-3"/><path d="M4 8l3 3"/><path d="M20 16H9"/><path d="M20 16l-3-3"/><path d="M20 16l-3 3"/>',
+  calc: '<rect x="5" y="3.5" width="14" height="17" rx="2.4"/><path d="M8 8h8"/><path d="M8.6 12h.01"/><path d="M12 12h.01"/><path d="M15.4 12h.01"/><path d="M8.6 16h.01"/><path d="M12 16h.01"/><path d="M15.4 16h.01"/>',
+  bmi: '<circle cx="12" cy="5.6" r="2.2"/><path d="M12 8v6"/><path d="M8 11h8"/><path d="M9 20l3-6 3 6"/><path d="M6 20h12"/>',
+  zakat: '<path d="M12 4v16"/><path d="M6 20h12"/><path d="M4 9h16"/><path d="M4 9 2 14h4z"/><path d="M20 9l-2 5h4z"/>',
+  percent: '<path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/>',
+  dewey: '<path d="M4 19.5V4.5"/><rect x="6" y="6" width="4" height="13" rx=".8"/><rect x="11" y="6" width="4" height="13" rx=".8"/><rect x="16" y="8" width="3.5" height="11" rx=".8"/>',
+  card: '<rect x="3.5" y="6" width="17" height="12" rx="1.8"/><path d="M7 10h7"/><path d="M7 13h4"/><path d="M17 10v4"/>',
+  label: '<rect x="4" y="8" width="16" height="8" rx="1.2"/><path d="M7 11h6"/><path d="M7 13.5h3"/><path d="M17 10.5v3"/>',
+  key2: '<circle cx="8" cy="12" r="3.4"/><path d="M11.4 12H20"/><path d="M17 12v3"/><path d="M14 12v2.2"/>',
+  shield: '<path d="M12 3.5 19 6v6c0 4.2-2.9 7-7 8.5C7.9 19 5 16.2 5 12V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  hash: '<path d="M9 4 7.5 20"/><path d="M16.5 4 15 20"/><path d="M4 9h16"/><path d="M4 15h16"/>',
+  wifi: '<path d="M4 9.5a12 12 0 0 1 16 0"/><path d="M7 13a8 8 0 0 1 10 0"/><path d="M10 16.4a4 4 0 0 1 4 0"/><path d="M12 20h.01"/>',
+  vcard: '<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"/><path d="M15.5 10h3"/><path d="M15.5 13h3"/>',
+  scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/>'
 };
 
 /* ---------- رسم الشبكة ---------- */
@@ -179,8 +216,14 @@ function renderGrid() {
     n += sec.tools.length;
     g.appendChild(el('<div class="sect-head" id="sec-' + sec.id + '"><h2>' + esc(sec.title) + '</h2><span class="sect-sub">' + esc(sec.sub) + '</span></div>'));
     if (sec.note) g.appendChild(el('<p class="sect-note">' + esc(sec.note) + '</p>'));
-    const grid = el('<div class="grid"></div>');
+    let grid = null, grp = null;
     sec.tools.forEach(t => {
+      if (!grid || (t.group || '') !== grp) {
+        grp = t.group || '';
+        if (grp) g.appendChild(el('<h3 class="grp">' + esc(grp) + '</h3>'));
+        grid = el('<div class="grid"></div>');
+        g.appendChild(grid);
+      }
       const b = el('<button class="card" type="button"></button>');
       b.dataset.tool = t.id;
       b.style.setProperty('--c1', t.c1);
@@ -192,9 +235,8 @@ function renderGrid() {
       b.onclick = () => { location.hash = '#' + t.id; };
       grid.appendChild(b);
     });
-    g.appendChild(grid);
   });
-  document.title = 'أدوات — ذكاء اصطناعي مجاني بمفتاحك';
+  document.title = 'أدوات — كل الأدوات اللي محتاجها، على جهازك';
   const tag = $('#tagCount');
   if (tag) tag.textContent = ar(n) + ' أداة';
 }
@@ -241,7 +283,7 @@ function route() {
   if (h === 'key') { openKeySheet(); return; }
   if (h === 'about') { openAbout(); return; }
   closeAllSheets();
-  if (h === 'ai' || h === 'quick' || h === 'heavy') {
+  if (SECTIONS.some(s => s.id === h)) {
     const sec = $('#sec-' + h);
     if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' });
     paintTabs(h);
@@ -504,9 +546,31 @@ function openAbout() {
   };
 }
 
+/* ---------- شرايط الأقسام ---------- */
+function renderChips() {
+  const c = $('#chips');
+  if (!c) return;
+  const hdr = $('header.top');
+  if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
+  c.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    if (!sec.tools || !sec.tools.length) return;
+    const b = el('<button type="button" class="chip">' + esc(sec.title) + '<i>' + ar(sec.tools.length) + '</i></button>');
+    b.onclick = () => {
+      const head = $('#sec-' + sec.id);
+      if (head) {
+        window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY - 104, behavior: 'smooth' });
+        $$('.chip', c).forEach(x => x.classList.toggle('is-on', x === b));
+      }
+    };
+    c.appendChild(b);
+  });
+}
+
 /* ---------- بدء ---------- */
 function initApp() {
   renderGrid();
+  renderChips();
   paintKeyChip();
   route();
 }

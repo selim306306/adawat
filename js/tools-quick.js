@@ -30,7 +30,7 @@ async function makeZip(files, onp) {
 
 /* ---------- صور: ضغط وتصغير وتحويل وتدوير ---------- */
 tool({
-  id: 'images', section: 'quick', name: 'صور', icon: 'pics', c1: '#0e7490', c2: '#22d3ee',
+  id: 'images', section: 'files', group: 'صور', name: 'صور', icon: 'pics', c1: '#0e7490', c2: '#22d3ee',
   desc: 'ضغط وتصغير وتحويل الصيغة وتدوير — كل ده على جهازك',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -132,7 +132,7 @@ tool({
 
 /* ---------- صور → PDF ---------- */
 tool({
-  id: 'img2pdf', section: 'quick', name: 'صور → PDF', icon: 'imgpdf', c1: '#be123c', c2: '#fb7185',
+  id: 'img2pdf', section: 'files', group: 'PDF', name: 'صور → PDF', icon: 'imgpdf', c1: '#be123c', c2: '#fb7185',
   desc: 'صوّر الأوراق واعملهم PDF واحد مرتب',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -209,7 +209,7 @@ tool({
 
 /* ---------- دمج PDF ---------- */
 tool({
-  id: 'pdfmerge', section: 'quick', name: 'دمج PDF', icon: 'merge', c1: '#1f3a5f', c2: '#3d6b9e',
+  id: 'pdfmerge', section: 'files', group: 'PDF', name: 'دمج PDF', icon: 'merge', c1: '#1f3a5f', c2: '#3d6b9e',
   desc: 'ملفات PDF كتير في ملف واحد، وبترتيب تختاره',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -291,7 +291,7 @@ function parseRanges(str, max) {
   return out;
 }
 tool({
-  id: 'pdfsplit', section: 'quick', name: 'تقسيم PDF', icon: 'split', c1: '#0f766e', c2: '#2dd4bf',
+  id: 'pdfsplit', section: 'files', group: 'PDF', name: 'تقسيم PDF', icon: 'split', c1: '#0f766e', c2: '#2dd4bf',
   desc: 'طلع صفحات معينة، أو قسّم الملف لملفات صغيرة',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -457,7 +457,7 @@ async function pdfText(file, onp) {
   return first || alt;
 }
 tool({
-  id: 'pdftext', section: 'quick', name: 'نص من PDF', icon: 'text', c1: '#7c2d12', c2: '#f59e0b',
+  id: 'pdftext', section: 'files', group: 'PDF', name: 'نص من PDF', icon: 'text', c1: '#7c2d12', c2: '#f59e0b',
   desc: 'استخراج النص العربي من ملف PDF بترتيبه الصح',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -517,7 +517,7 @@ tool({
 
 /* ---------- QR ---------- */
 tool({
-  id: 'qr', section: 'quick', name: 'QR', icon: 'qr', c1: '#b45309', c2: '#f59e0b',
+  id: 'qr', section: 'qr', group: 'توليد', name: 'QR', icon: 'qr', c1: '#b45309', c2: '#f59e0b',
   desc: 'باركود لأي نص أو رابط — نزّله صورة جاهزة',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -595,7 +595,7 @@ function ymdInputs(prefix) {
   return wrap;
 }
 tool({
-  id: 'dates', section: 'quick', name: 'هجري ↔ ميلادي', icon: 'calendar', c1: '#1f3a5f', c2: '#3d6b9e',
+  id: 'dates', section: 'calc', name: 'هجري ↔ ميلادي', icon: 'calendar', c1: '#1f3a5f', c2: '#3d6b9e',
   desc: 'حوّل أي تاريخ بين الهجري والميلادي في الاتجاهين',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -651,7 +651,7 @@ tool({
 
 /* ---------- حساب العمر ---------- */
 tool({
-  id: 'age', section: 'quick', name: 'حساب العمر', icon: 'cake', c1: '#be123c', c2: '#fb7185',
+  id: 'age', section: 'calc', name: 'حساب العمر', icon: 'cake', c1: '#be123c', c2: '#fb7185',
   desc: 'عمرك بالسنين والشهور والأيام، وبالهجري كمان، والعدّاد للعيد الجاي',
   render(body) {
     const wrap = el('<div class="stack"></div>');
@@ -708,7 +708,7 @@ const UNITS = {
   'زمن': { 'ثانية': 1, 'دقيقة': 60, 'ساعة': 3600, 'يوم': 86400, 'أسبوع': 604800 }
 };
 tool({
-  id: 'units', section: 'quick', name: 'تحويل وحدات', icon: 'units', c1: '#047857', c2: '#34d399',
+  id: 'units', section: 'calc', name: 'تحويل وحدات', icon: 'units', c1: '#047857', c2: '#34d399',
   desc: 'طول، وزن، مساحة، حجم، سرعة، بيانات، وزمن — وكمان الحرارة',
   render(body) {
     const wrap = el('<div class="stack"></div>');
