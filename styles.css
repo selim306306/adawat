@@ -528,3 +528,12 @@ body.locked{overflow:hidden}
   border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 11px;
 }
 .chipbtn.is-on{background:linear-gradient(160deg,var(--gold-l),#f7ecc4);border-color:var(--gold)}
+
+/* كارت آخر لوحده في الصف: ياخد باقي العرض عشان ميسيبش فراغ */
+.grid>.card:only-child{grid-column:1/-1}
+@media(min-width:620px){
+  .grid>.card:last-child:nth-child(3n+1){grid-column:span 2}
+}
+@media(max-width:619px){
+  .grid>.card:last-child:nth-child(2n+1){grid-column:span 2}
+}
