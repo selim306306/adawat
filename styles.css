@@ -346,7 +346,7 @@ input[type=color]{width:50px;height:36px;padding:2px;background:#fff;border:1px 
 .keychip.off{border-color:#f3d9a8;background:linear-gradient(160deg,#fffdf4,#fdf6e6);color:#6b4308}
 .keychip.off .kdot{background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
 
-main{padding-bottom:96px}
+main{padding-bottom:6px}
 .sect-head{display:flex;align-items:baseline;gap:8px;margin:18px 2px 9px;flex-wrap:wrap}
 .sect-head h2{font-size:15px;margin:0;color:var(--navy-d);font-weight:700;letter-spacing:.2px}
 .sect-head .sect-sub{font-size:11.5px;color:var(--muted);line-height:1.6}
